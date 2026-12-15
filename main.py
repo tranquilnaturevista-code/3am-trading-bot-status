@@ -55,6 +55,8 @@ def problems_with(line: str) -> list[str]:
         found.append("line must not contain control characters")
     if any(unicodedata.category(ch) == "Cf" for ch in line):
         found.append("line must not contain invisible format characters")
+    if unicodedata.normalize("NFC", line) != line:
+        found.append("line must be in NFC normal form")
     return found
 
 
